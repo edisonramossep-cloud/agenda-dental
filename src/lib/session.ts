@@ -10,7 +10,7 @@ const MAX_AGE = 60 * 60 * 24 * 7; // 7 días
 function key() {
   // Usa AUTH_SECRET si existe. Si no, deriva la clave de la cadena de conexión
   // (que ya es secreta), para que el despliegue funcione sin configuración extra.
-  const dbUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  const dbUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.DATABASE_POSTGRES_URL;
   const secret = process.env.AUTH_SECRET || (dbUrl ? `agenda-dental-session:${dbUrl}` : "");
   if (secret.length < 32) {
     throw new Error("Define AUTH_SECRET (mínimo 32 caracteres) o DATABASE_URL.");

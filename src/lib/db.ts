@@ -4,7 +4,7 @@ import { Pool } from "pg";
 const globalForDb = globalThis as unknown as { pgPool?: Pool };
 
 function createPool() {
-  const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.DATABASE_POSTGRES_URL;
   if (!connectionString) {
     throw new Error("Falta la variable de entorno DATABASE_URL.");
   }
