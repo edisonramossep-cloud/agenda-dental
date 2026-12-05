@@ -31,7 +31,7 @@ Next.js 16 (App Router, Server Actions) · Postgres (Neon) · sesiones con cooki
 1. En Vercel: **Add New → Project** e importa este repositorio.
 2. En el proyecto: **Storage → Create Database → Neon (Postgres)** y conéctala. Esto crea `DATABASE_URL`.
 3. En **Settings → Environment Variables** agrega:
-   - `AUTH_SECRET`: texto aleatorio de 32+ caracteres (`openssl rand -base64 32`).
+   - `AUTH_SECRET` (recomendado): texto aleatorio de 32+ caracteres (`openssl rand -base64 32`). Si no se define, la clave de sesión se deriva de `DATABASE_URL`.
    - `ADMIN_EMAILS` (opcional): correos de la clínica separados por coma.
 4. **Redeploy**. El build crea las tablas automáticamente (`scripts/migrate.mjs`).
 
